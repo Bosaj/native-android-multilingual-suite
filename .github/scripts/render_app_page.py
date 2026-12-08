@@ -306,7 +306,7 @@ def main():
   .hero-grid {{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 3rem; }}
   .app-icon img, .app-icon svg {{ width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.15); }}
   h1 {{ font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; margin: 1rem 0 .25rem; letter-spacing: -.02em; }}
-  .native {{ display: block; font-size: 1.35rem; color: var(--muted); font-weight: 600; }}
+  .native {{ display: block; text-align: left; font-size: 1.35rem; color: var(--muted); font-weight: 600; }}
   .tagline {{ font-size: 1.12rem; color: var(--fg); opacity: .85; margin: .9rem 0 1.4rem; max-width: 36rem; }}
   .chips {{ display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }}
   .chip {{ font-size: .8rem; padding: .2rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }}

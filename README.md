@@ -23,6 +23,8 @@
 <!-- Divider -->
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" alt="Divider" width="100%" />
 
+**Download page:** <https://bosaj.github.io/native-android-multilingual-suite/> (direct download of the latest release, with install steps)
+
 ## 📖 Overview
 
 **ENIAD Native Android Mobile Architecture Suite** is an official engineering laboratory suite developed within the **State Engineering Degree in Artificial Intelligence & Digital Systems** at the **École Nationale d'Intelligence Artificielle et du Digital (ENIAD)**, Mohammed First University, Berkane, Morocco.

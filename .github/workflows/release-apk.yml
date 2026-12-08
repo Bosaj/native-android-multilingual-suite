@@ -1,0 +1,50 @@
+name: Release APK
+
+# Builds the debug APK and attaches it to a GitHub release, so the download page can link to it.
+# Runs when a release is published, or by hand for an existing tag.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the APK to
+        required: true
+        default: v1.0.0
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build the debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Attach the APK and its checksum to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="tp1-eniad-${TAG#v}-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$name"
+          sha256sum "$name" > "${name%.apk}.sha256"
+          gh release upload "$TAG" "$name" "${name%.apk}.sha256" --clobber -R "$GITHUB_REPOSITORY"
+      - name: Refresh the download page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run app-page.yml -R "$GITHUB_REPOSITORY" --ref main || echo "download page workflow not found"

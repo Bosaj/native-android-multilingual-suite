@@ -1,0 +1,76 @@
+{
+  "name": "TP1 ENIAD",
+  "platform": "android",
+  "asset": "\\.apk$",
+  "accent": "#c2410c",
+  "tagline": {
+    "en": "First Android lab of the ENIAD Berkane course: a small native app with Arabic (right-to-left) and English text resources that follow the phone's language.",
+    "fr": "Premier TP Android du cours de l'ENIAD Berkane : une petite appli native avec des textes en arabe (de droite à gauche) et en anglais qui suivent la langue du téléphone."
+  },
+  "chips": [
+    {
+      "en": "Android 7.0+",
+      "fr": "Android 7.0+"
+    },
+    {
+      "en": "Arabic · English",
+      "fr": "Arabe · anglais"
+    },
+    {
+      "en": "Course lab",
+      "fr": "Travail pratique"
+    }
+  ],
+  "features": [
+    {
+      "title": {
+        "en": "Localized text",
+        "fr": "Textes traduits"
+      },
+      "text": {
+        "en": "String resources for Arabic and English plus a default set; Android picks the one that matches the phone.",
+        "fr": "Des textes pour l'arabe et l'anglais plus un jeu par défaut ; Android choisit celui qui correspond au téléphone."
+      }
+    },
+    {
+      "title": {
+        "en": "Right to left",
+        "fr": "De droite à gauche"
+      },
+      "text": {
+        "en": "The layout mirrors itself for Arabic.",
+        "fr": "La mise en page s'inverse pour l'arabe."
+      }
+    },
+    {
+      "title": {
+        "en": "Clean domain layer",
+        "fr": "Couche métier propre"
+      },
+      "text": {
+        "en": "Greeting and locale logic in plain Java classes with unit tests, separate from the Android screen.",
+        "fr": "La logique de salutation et de langue dans des classes Java simples, testées, séparées de l'écran Android."
+      }
+    },
+    {
+      "title": {
+        "en": "Built by CI",
+        "fr": "Construite par la CI"
+      },
+      "text": {
+        "en": "GitHub Actions runs the tests and builds the APK on every change.",
+        "fr": "GitHub Actions lance les tests et construit l'APK à chaque changement."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "en": "A course exercise, not a finished product: it shows one greeting screen.",
+      "fr": "Un exercice de cours, pas un produit fini : il affiche un écran d'accueil."
+    },
+    {
+      "en": "Debug build. If an update refuses to install, uninstall the old version first.",
+      "fr": "Version debug. Si une mise à jour refuse de s'installer, désinstallez d'abord l'ancienne version."
+    }
+  ]
+}
